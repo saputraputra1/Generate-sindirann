@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Sindiran Mental</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            transition: all 0.5s ease;
+            border: 3px solid #fff;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #d63031;
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.8em;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.15);
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+        
+        .input-section {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: #d63031;
+            font-size: 1.1em;
+        }
+        
+        input, select, textarea, button {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border: 3px solid #ddd;
+            border-radius: 10px;
+            font-size: 17px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: #ff7675;
+            outline: none;
+            box-shadow: 0 0 12px rgba(214, 48, 49, 0.4);
+        }
+        
+        button {
+            background: linear-gradient(to right, #d63031, #ff7675);
+            color: white;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(214, 48, 49, 0.5);
+        }
+        
+        .tab-buttons {
+            display: flex;
+            margin-bottom: 25px;
+            gap: 10px;
+        }
+        
+        .tab-btn {
+            flex: 1;
+            padding: 15px;
+            background-color: #f1f1f1;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 700;
+            font-size: 16px;
+            border-radius: 8px;
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(to right, #d63031, #ff7675);
+            color: white;
+            box-shadow: 0 4px 12px rgba(214, 48, 49, 0.3);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        #result-container {
+            display: none;
+            text-align: center;
+            margin-top: 40px;
+            animation: fadeIn 1s;
+        }
+        
+        #target-name {
+            font-size: 3.5em;
+            color: #d63031;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-weight: 800;
+            font-family: 'Poppins', sans-serif;
+            animation: bounce 2s infinite;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+        }
+        
+        #insult-text {
+            font-size: 2em;
+            color: #333;
+            margin-top: 30px;
+            padding: 25px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            animation: slideIn 1s, colorChange 5s infinite alternate;
+            font-weight: 700;
+            line-height: 1.4;
+            border: 2px dashed #d63031;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-25px); }
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes colorChange {
+            0% { color: #333; }
+            50% { color: #d63031; }
+            100% { color: #000; }
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: #f00;
+            border-radius: 50%;
+            animation: confetti 5s ease-in-out infinite;
+            z-index: 100;
+        }
+        
+        @keyframes confetti {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(600px) rotate(720deg); opacity: 0; }
+        }
+        
+        .emoji {
+            font-size: 1.5em;
+            vertical-align: middle;
+            margin: 0 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔥 GENERATOR KATA-KATA GEN-Z 🔥</h1>
+
+        <!-- Main Tab Buttons -->
+        <div class="tab-buttons">
+            <button class="tab-btn" onclick="openMainTab('sindiran-generator', event)">Generator Sindiran</button>
+            <button class="tab-btn" onclick="openMainTab('baper-generator', event)">Generator Baper</button>
+        </div>
+
+        <div id="initial-message" style="text-align: center; padding: 50px; font-size: 1.5em; color: #555; font-weight: 600;">
+            <p>Pilih menu yang anda inginkan 🙏</p>
+        </div>
+
+        <!-- Main Tab Content: Sindiran -->
+        <div id="sindiran-generator" class="main-tab-content" style="display: none;">
+            <div class="tab-buttons sub-tabs">
+                <button class="tab-btn active" onclick="openSubTab('sindiran-auto-tab', 'sindiran-generator', event)">Otomatis</button>
+                <button class="tab-btn" onclick="openSubTab('sindiran-manual-tab', 'sindiran-generator', event)">Manual</button>
+            </div>
+
+            <div id="sindiran-auto-tab" class="tab-content active">
+                <div class="input-section">
+                    <label for="auto-name-sindiran">Masukkan Nama Target:</label>
+                    <input type="text" id="auto-name-sindiran" placeholder="Contoh: Budi, Ani, atau Joko">
+                </div>
+                <div class="input-section">
+                    <label for="sindiran-level">Level Sindiran:</label>
+                    <select id="sindiran-level">
+                        <option value="mild">Ringan (Baper dikit 😏)</option>
+                        <option value="medium">Sedang (Nangis di kamar 😢)</option>
+                        <option value="savage">Pedas (Mental breakdown 🤯)</option>
+                        <option value="nuclear">Nuklir (Trauma seumur hidup ☢️)</option>
+                        <option value="socmed">Media Sosial (Netizen Life 💻)</option>
+                    </select>
+                </div>
+                <button onclick="generateAutoSindiran()">Buat Sindiran Otomatis</button>
+            </div>
+
+            <div id="sindiran-manual-tab" class="tab-content">
+                <div class="input-section">
+                    <label for="manual-name-sindiran">Masukkan Nama Target:</label>
+                    <input type="text" id="manual-name-sindiran" placeholder="Contoh: Budi, Ani, atau Joko">
+                </div>
+                <div class="input-section">
+                    <label for="custom-sindiran">Tulis Sindiran Manual:</label>
+                    <textarea id="custom-sindiran" rows="5" placeholder="Tulis sindiran kreatifmu di sini..."></textarea>
+                </div>
+                <button onclick="generateManualSindiran()">Tampilkan Sindiran</button>
+            </div>
+        </div>
+
+        <!-- Main Tab Content: Baper -->
+        <div id="baper-generator" class="main-tab-content" style="display: none;">
+            <div class="tab-buttons sub-tabs">
+                <button class="tab-btn active" onclick="openSubTab('baper-auto-tab', 'baper-generator', event)">Otomatis</button>
+                <button class="tab-btn" onclick="openSubTab('baper-manual-tab', 'baper-generator', event)">Manual</button>
+            </div>
+
+            <div id="baper-auto-tab" class="tab-content active">
+                <div class="input-section">
+                    <label for="auto-name-baper">Masukkan Nama Target:</label>
+                    <input type="text" id="auto-name-baper" placeholder="Untuk... (Contoh: Dia, Kamu)">
+                </div>
+                <div class="input-section">
+                    <label for="baper-level">Pilih Tema Baper:</label>
+                    <select id="baper-level">
+                        <option value="romantis">Romantis (Bikin Salting 😊)</option>
+                        <option value="sedih">Sedih (Galau Mode On 😢)</option>
+                        <option value="nyesek">Nyesek (Hati Ambyar 💔)</option>
+                    </select>
+                </div>
+                <button onclick="generateAutoBaper()">Buat Kata Baper Otomatis</button>
+            </div>
+
+            <div id="baper-manual-tab" class="tab-content">
+                <div class="input-section">
+                    <label for="manual-name-baper">Masukkan Nama Target:</label>
+                    <input type="text" id="manual-name-baper" placeholder="Untuk... (Contoh: Dia, Kamu)">
+                </div>
+                <div class="input-section">
+                    <label for="custom-baper">Tulis Kata-Kata Baper Manual:</label>
+                    <textarea id="custom-baper" rows="5" placeholder="Tulis kata-kata kreatifmu di sini..."></textarea>
+                </div>
+                <button onclick="generateManualBaper()">Tampilkan Kata-Kata</button>
+            </div>
+        </div>
+        
+        <div id="result-container">
+            <div id="target-name" class="floating"></div>
+            <div id="result-text"></div>
+            <button onclick="resetForm()" style="margin-top: 40px;">Buat Lagi</button>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA KATA-KATA ---
+        const sindiranWords = {
+            mild: [
+                `{name}, lu tuh kayak TikToker yang kontennya cuma dance-dance gitu, viral sebentar terus ilang 🕺💀`,
+                `Kalo kebodohan itu energi, {name} bisa jadi solusi krisis listrik nasional 🔋😂`,
+                `{name} itu kayak sinyal HP di basement - ada tapi gak bisa diandalkan 📵`,
+                `Bro {name}, lu tuh kayak aplikasi bajakan - banyak bugnya dan gak worth it 💀`,
+                `{name}, attitude lu tuh kayak harga Bitcoin - naik turun gak jelas 📉`,
+                `Waduh {name}, lu tuh kayak Instagram story - cuma 24 jam terus ilang 😂👋`,
+                `{name}, kamu kalau di Google Maps itu kayak 'recalculating route', muter-muter terus.`,
+                `Vibes kamu tuh kayak hari Senin, ditungguin tapi nggak ada yang suka.`,
+                `Kalau multitasking itu seni, {name} adalah kritikusnya.`,
+                `{name}, kamu itu kayak headphone sebelah, ada tapi bikin nggak nyaman.`,
+                `Energi kamu tuh kayak batre HP jam 10 malem, udah lowbat.`,
+                `Kamu itu kayak teh tawar, ada di setiap acara tapi jarang dipilih.`,
+                `{name}, senyummu itu kayak wifi tetangga, kadang nyambung kadang nggak.`,
+                `Kalau hidup itu film, peranmu jadi figuran yang lewat doang.`,
+                `Kamu itu kayak tugas sekolah, sering diabaikan sampai deadline.`,
+                `{name}, semangatmu kayak kuota internet di akhir bulan, sekarat.`,
+                `Kehadiranmu itu bagai notifikasi 'low storage', ngeselin.`,
+                `{name}, kamu itu kayak lirik lagu yang salah dihafal, kedengeran aneh.`,
+                `Gaya bicaramu kayak syarat dan ketentuan, kecil dan diabaikan.`,
+                `Kamu itu kayak alarm pagi, semua orang butuh tapi semua orang benci.`
+            ],
+            medium: [
+                `{name}, IQ lu kayak follower akun gosip - banyak tapi gak berkualitas 🧠💀`,
+                `Kamu tahu {name} itu spesial? Bahannya bisa jadi konten meme viral 🎭😂`,
+                `{name} tuh bukti nyata kalau evolusi bisa skip beberapa orang 🦍➡️🧑➡️{name}`,
+                `{name}, lu tuh kayak status WA - semua orang liat tapi gak ada yang nge-like 👍😭`,
+                `Bro {name}, existence lu tuh kayak iklan di YouTube - ganggu banget tapi gak bisa di-skip ⏭️💀`,
+                `{name}, lu tuh kayak WiFi publik - semua orang bisa connect tapi gak ada yang betah lama-lama 📶😪`,
+                `{name}, kamu itu seperti notifikasi update software, selalu muncul di saat yang tidak tepat.`,
+                `Auramu gelap banget, kamu abis dari dark web ya?`,
+                `Kalau ada lomba lari dari tanggung jawab, {name} pasti juara 1.`,
+                `{name}, isi kepalamu lebih kosong dari studio gema.`,
+                `Kamu itu kayak draft email, niatnya bagus tapi nggak pernah terkirim.`,
+                `Kalau {name} itu planet, pasti Pluto. Dianggap ada, tapi tiba-tiba nggak.`,
+                `Dengerin {name} ngomong itu kayak nonton iklan, pengen cepet-cepet di-skip.`,
+                `Kecerdasanmu itu kayak sinyal 4G di gunung, mitos.`,
+                `{name}, kamu itu bukan pilihan, tapi sisa-sisa.`,
+                `Kalau kebodohan bisa terbang, {name} udah jadi astronot.`,
+                `Pikiranmu itu kayak labirin, rumit tapi nggak ada isinya.`,
+                `{name}, kamu itu kayak bug di game, bikin kesel tapi susah di-fix.`,
+                `Kalau {name} itu sebuah buku, judulnya 'Panduan untuk Tidak Berguna'.`,
+                `Kamu itu kayak update Windows, maksa dan selalu di waktu yang salah.`
+            ],
+            savage: [
+                `{name}, kalau gak bisa jadi contoh, jadilah bahan pembelajaran biar orang lain gak kayak lu 💀📚`,
+                `Dari semua orang yang pernah aku temui, {name} adalah... salah satu di antaranya 🙄`,
+                `{name}, wajah lu tuh kayak error 404 - gak ada yang mau liat lama-lama 🖥️💥`,
+                `Bro {name}, personality lu tuh kayak dark mode - emang ada tapi gak keliatan 🌑👻`,
+                `{name}, lu tuh kayak aplikasi buggy - bikin emosi terus pengen di-uninstall 📱❌`,
+                `Waduh {name}, lu tuh kayak spoiler film - munculnya gak diundang dan bikin kesel 🎬😤`,
+                `Otakmu kalau dijual nggak laku, isinya cuma kuota sama lagu galau.`,
+                `{name}, kamu itu bukti bahwa Tuhan punya selera humor yang aneh.`,
+                `Nggak semua orang bisa jadi pahlawan, buktinya {name} jadi beban.`,
+                `Kalau {name} itu misteri, nggak ada yang tertarik buat mecahin.`,
+                `Kamu itu kayak kado ulang tahun yang isinya cuma kotak kosong. PHP.`,
+                `Google pun nyerah kalau disuruh nyari 'prestasi {name}'.`,
+                `{name}, kamu itu alasan kenapa alien nggak mau mampir ke Bumi.`,
+                `Satu-satunya hal yang 'positif' dari kamu itu hasil tes antigen.`,
+                `Kalau {name} itu sebuah skill, pasti 'skill' ngabisin oksigen.`,
+                `Kamu itu kayak trailer film bagus tapi filmnya jelek, ekspektasi doang.`,
+                `Kalau ada penghargaan orang paling santai, {name} pasti lagi tidur pas diumumin.`,
+                `Satu-satunya budaya yang kamu punya itu 'budaya' nyusahin orang.`,
+                `{name}, kamu itu kayak password '12345', gampang banget ditebak.`,
+                `Kalau {name} itu sebuah lagu, pasti isinya cuma 'intro' doang, nggak ada klimaks.`
+            ],
+            nuclear: [
+                `{name}, orang tuamu pasti minta refund ke Tuhan setelah melahirkan lu 💸👶💀`,
+                `Kalo {name} adalah aplikasi, ratingnya 1/10 dengan review "virus, uninstall sekarang!" ⭐🤮`,
+                `{name} tuh kayak sampah digital - semua orang tau harus dihapus tapi gak ada yang mau ngurus 🗑️💻`,
+                `Bro {name}, lu tuh kayak deep web - gelap, menyeramkan, dan gak ada yang mau explore 🕸️😱`,
+                `{name}, existence lu tuh kayak iklan "Kamu menang undian!" - scam dan gak ada yang percaya 🎰🙅`,
+                `Woy {name}, lu tuh kayak error 500 - masalahnya internal dan gak ada yang mau benerin 🖥️💣`,
+                `NASA nelpon, katanya mereka nemu lubang hitam baru. Oh, itu kan otakmu, {name}.`,
+                `Kalau {name} itu sebuah file, namanya 'system32', semua orang tahu kalau dihapus bikin lega.`,
+                `Dinosaurus punah biar {name} bisa hidup? Kayaknya sebuah pertukaran yang tidak adil.`,
+                `Kalau {name} itu WiFi, passwordnya pasti 'gakpunyaotak123'.`,
+                `Bahkan kalender pun nggak mau punya tanggal sama kamu, {name}.`,
+                `Kamu itu kayak tutorial makeup tapi hasilnya jadi The Joker.`,
+                `Kalau {name} itu secangkir kopi, pasti isinya sianida.`,
+                `Tuhan menciptakan {name} pas lagi iseng dan hasilnya 'delete project'.`,
+                `Kalau ada kiamat zombie, {name} pasti aman, soalnya zombie makan otak.`,
+                `Kecerdasan buatan pun bingung liat kebodohan alamimu, {name}.`,
+                `Satu-satunya kontribusimu buat dunia adalah jadi contoh buruk.`,
+                `Kalau {name} itu sebuah negara, pasti isinya cuma masalah tanpa solusi.`,
+                `Kamu itu kayak update TOS, semua orang setuju tanpa baca karena nggak penting.`,
+                `Bahkan setan pun bilang 'amit-amit' kalau liat kelakuanmu, {name}.`
+            ],
+            socmed: [
+                `{name}, personal branding kamu di sosmed itu 'ahli copy-paste status'.`,
+                `Feed Instagram kamu lebih kosong dari janji-janji dia.`,
+                `Kamu kalau bikin thread di Twitter pasti judulnya 'Gimana caranya jadi relevan?'.`,
+                `Bio Tinder: '{name}'. Red flag-nya kelihatan dari notifikasi.`,
+                `{name}, kamu kalau live TikTok isinya cuma 'tap tap layar ya guys'.`,
+                `Jumlah followersmu nggak sebanding sama jumlah akal sehatmu.`,
+                `Story IG kamu isinya cuma keluhan, mending buat buku diari aja.`,
+                `{name}, kamu itu tipe yang share 'link di bio' tapi isinya jualan MLM.`,
+                `Kalau ada award 'Netizen Paling Gak Nyambung', {name} menang tanpa saingan.`,
+                `Caramu ngetik di sosmed itu kayak capslock jebol, ngegas terus.`,
+                `{name}, kamu itu kayak akun bot, komennya di mana-mana tapi nggak ada isinya.`,
+                `Foto profilmu HD, tapi kualitas obrolanmu 144p.`,
+                `Kamu itu tipe yang war di kolom komentar tapi di dunia nyata diem aja.`,
+                `'Sent from my iPhone' tapi kelakuan kayak dari 'My First Computer'.`,
+                `{name}, kamu kalau di-unfollow sama temen sendiri itu udah biasa ya?`,
+                `Hobimu di sosmed: nyebar hoaks dan nanya 'ada yang tau?'.`,
+                `Kamu itu kayak influencer tanpa endorse, banyak gaya doang.`,
+                `Tiap postinganmu itu kayak undangan buat nge-block kamu.`,
+                `{name}, kamu itu 'seleb' di circle-mu doang, itu pun karena aneh.`,
+                `Kalau 'cringe' itu mata uang, {name} udah jadi miliarder.`
+            ]
+        };
+
+        const baperWords = {
+            romantis: [
+                "Kalau aku jadi astronot, aku nggak mau ke bulan, maunya ke hatimu aja.",
+                "Kamu itu kayak Google, semua yang aku cari ada di kamu.",
+                "Aku nggak butuh peta, soalnya arah tujuanku ya cuma kamu.",
+                "Senyummu itu candu, sekali lihat pengen lihat lagi.",
+                "Kalau cintaku ke kamu itu ibarat utang, udah nggak bisa lunas.",
+                "Kamu jangan hilang ya, nanti aku lapor polisi sebagai pencuri hati.",
+                "Aku rela jadi alarm kamu setiap pagi, biar aku yang pertama kamu dengar.",
+                "Lihat kamu itu kayak lihat sunrise, bikin tenang dan adem.",
+                "Aku nggak pernah cemburu, aku cuma takut kehilangan kamu.",
+                "Dunia itu sempit, buktinya aku cuma bisa lihat kamu, bukan yang lain."
+            ],
+            sedih: [
+                "Hujan di luar nggak seberapa dibanding hujan di dalam hati.",
+                "Ada yang pura-pura bahagia, padahal hatinya remuk.",
+                "Kadang, senyum adalah cara terbaik untuk menyembunyikan luka.",
+                "Aku rindu kita yang dulu, bukan kita yang sekarang.",
+                "Ada saatnya di mana kita harus melepaskan, bukan karena tidak cinta, tapi karena lelah.",
+                "Kenangan tentangmu masih ada, tapi kamunya yang udah nggak ada.",
+                "Aku diam bukan berarti nggak peduli, aku cuma capek.",
+                "Yang paling sakit adalah berharap pada sesuatu yang tidak pasti.",
+                "Ternyata, sepi paling ramai adalah saat mengingatmu.",
+                "Kita pernah sedekat itu, sampai lupa kalau kita cuma teman."
+            ],
+            nyesek: [
+                "Kita sedekat nadi, tapi tak bisa memiliki.",
+                "Terima kasih udah jadi alasan aku berhenti berharap.",
+                "Kamu adalah patah hati terbaik yang pernah aku syukuri.",
+                "Aku kira kita satu tujuan, ternyata aku cuma tempat singgahmu.",
+                "Kamu berhasil membuatku percaya cinta, sekaligus menghancurkannya.",
+                "Cerita kita itu seperti senja, indah tapi hanya sesaat.",
+                "Aku mundur bukan karena aku menyerah, tapi karena sadar siapa aku.",
+                "Kamu datang bawa nyaman, lalu pergi bawa kenangan.",
+                "Pura-pura nggak rindu itu butuh tenaga lebih besar daripada lari maraton.",
+                "Sakitnya tuh di sini, pas kamu bilang 'kita temenan aja ya'."
+            ]
+        };
+
+        // --- FUNGSI TAB ---
+        function openMainTab(tabId, event) {
+            document.getElementById('initial-message').style.display = 'none';
+
+            const mainTabs = document.querySelectorAll('.main-tab-content');
+            mainTabs.forEach(tab => {
+                tab.style.display = 'none';
+                tab.classList.remove('active');
+            });
+            const selectedTab = document.getElementById(tabId);
+            selectedTab.style.display = 'block';
+            selectedTab.classList.add('active');
+
+            const mainTabButtons = document.querySelectorAll('.tab-buttons:not(.sub-tabs) .tab-btn');
+            mainTabButtons.forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+        }
+
+        function openSubTab(tabId, parentId, event) {
+            const parent = document.getElementById(parentId);
+            const subTabs = parent.querySelectorAll('.tab-content');
+            subTabs.forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+
+            const subTabButtons = parent.querySelectorAll('.sub-tabs .tab-btn');
+            subTabButtons.forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+        }
+
+        // --- GENERATOR SINDIRAN ---
+        function generateAutoSindiran() {
+            const name = document.getElementById('auto-name-sindiran').value.trim();
+            const level = document.getElementById('sindiran-level').value;
+            
+            if (!name) {
+                alert('Masukkan nama target terlebih dahulu!');
+                return;
+            }
+            
+            const selectedSindiran = sindiranWords[level];
+            let randomSindiran = selectedSindiran[Math.floor(Math.random() * selectedSindiran.length)];
+            randomSindiran = randomSindiran.replace(/{name}/g, name);
+            
+            showResult(name, randomSindiran, 'sindiran-generator');
+            createConfetti();
+        }
+
+        function generateManualSindiran() {
+            const name = document.getElementById('manual-name-sindiran').value.trim();
+            const sindiran = document.getElementById('custom-sindiran').value.trim();
+            
+            if (!name || !sindiran) {
+                alert('Isi nama target dan sindiran terlebih dahulu!');
+                return;
+            }
+            
+            showResult(name, sindiran, 'sindiran-generator');
+            createConfetti();
+        }
+
+        // --- GENERATOR BAPER ---
+        function generateAutoBaper() {
+            const name = document.getElementById('auto-name-baper').value.trim();
+            const level = document.getElementById('baper-level').value;
+
+            if (!name) {
+                alert('Masukkan nama target terlebih dahulu!');
+                return;
+            }
+
+            const selectedBaperWords = baperWords[level];
+            const randomBaperWord = selectedBaperWords[Math.floor(Math.random() * selectedBaperWords.length)];
+
+            showResult(name, randomBaperWord, 'baper-generator');
+            createConfetti();
+        }
+
+        function generateManualBaper() {
+            const name = document.getElementById('manual-name-baper').value.trim();
+            const baperText = document.getElementById('custom-baper').value.trim();
+
+            if (!name || !baperText) {
+                alert('Isi nama target dan kata-kata baper terlebih dahulu!');
+                return;
+            }
+
+            showResult(name, baperText, 'baper-generator');
+            createConfetti();
+        }
+        
+        // --- FUNGSI UTAMA ---
+        function showResult(name, text, parentId) {
+            document.getElementById('target-name').textContent = name;
+            document.getElementById('result-text').textContent = text;
+            
+            document.getElementById('result-container').style.display = 'block';
+            document.getElementById(parentId).style.display = 'none';
+        }
+        
+        function resetForm() {
+            document.getElementById('result-container').style.display = 'none';
+            document.getElementById('initial-message').style.display = 'block';
+
+            // Hide all main tab contents
+            document.querySelectorAll('.main-tab-content').forEach(tab => {
+                tab.style.display = 'none';
+            });
+
+            // Deactivate all main tab buttons
+            const mainTabButtons = document.querySelectorAll('.tab-buttons:not(.sub-tabs) .tab-btn');
+            mainTabButtons.forEach(btn => btn.classList.remove('active'));
+
+            // Reset input values for all generators
+            ['auto-name-sindiran', 'manual-name-sindiran', 'custom-sindiran', 'auto-name-baper', 'manual-name-baper', 'custom-baper'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+
+            // Set default active sub-tabs
+            openSubTab('sindiran-auto-tab', 'sindiran-generator', { currentTarget: document.querySelector('#sindiran-generator .sub-tabs .tab-btn') });
+            openSubTab('baper-auto-tab', 'baper-generator', { currentTarget: document.querySelector('#baper-generator .sub-tabs .tab-btn') });
+        }
+        
+        // --- EFEK VISUAL ---
+        function createConfetti() {
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'];
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.width = (Math.random() * 15 + 5) + 'px';
+                confetti.style.height = confetti.style.width;
+                confetti.style.opacity = Math.random() * 0.8 + 0.2;
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+    </script>
+</body>
+</html>

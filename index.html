@@ -198,6 +198,46 @@
             vertical-align: middle;
             margin: 0 3px;
         }
+
+        .style-selector {
+            margin-bottom: 20px;
+        }
+
+        /* Social Media Styles */
+        .output-view {
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #f0f2f5;
+        }
+
+        .whatsapp-chat {
+            background-color: #e5ddd5;
+            padding: 10px;
+            border-radius: 10px;
+        }
+        .whatsapp-chat span {
+            display: inline-block;
+            background-color: #dcf8c6;
+            padding: 10px 15px;
+            border-radius: 15px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        .instagram-post, .twitter-post, .threads-post, .facebook-post {
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            background-color: #fff;
+        }
+        .instagram-post .header, .twitter-post .header, .threads-post .header, .facebook-post .header {
+            padding: 10px 15px;
+            border-bottom: 1px solid #dbdbdb;
+            font-size: 1em;
+        }
+        .instagram-post .content, .twitter-post .content, .threads-post .content, .facebook-post .content {
+            padding: 15px;
+            font-size: 1.2em;
+        }
     </style>
 </head>
 <body>
@@ -208,6 +248,7 @@
         <div class="tab-buttons">
             <button class="tab-btn" onclick="openMainTab('sindiran-generator', event)">Generator Sindiran</button>
             <button class="tab-btn" onclick="openMainTab('baper-generator', event)">Generator Baper</button>
+            <button class="tab-btn" onclick="openMainTab('bijak-generator', event)">Generator Kata Bijak</button>
         </div>
 
         <div id="initial-message" style="text-align: center; padding: 50px; font-size: 1.5em; color: #555; font-weight: 600;">
@@ -289,9 +330,51 @@
         </div>
         
         <div id="result-container">
-            <div id="target-name" class="floating"></div>
-            <div id="result-text"></div>
+            <div class="style-selector">
+                <label for="social-media-style">Pilih Gaya Tampilan:</label>
+                <select id="social-media-style" onchange="updateStyle()">
+                    <option value="default">Default</option>
+                    <option value="whatsapp">WhatsApp</option>
+                    <option value="instagram">Instagram</option>
+                    <option value="twitter">Twitter</option>
+                    <option value="threads">Threads</option>
+                    <option value="facebook">Facebook</option>
+                </select>
+            </div>
+            <div id="output-display">
+                <!-- Default view -->
+                <div class="output-view" id="view-default">
+                    <div id="target-name" class="floating"></div>
+                    <div id="result-text"></div>
+                </div>
+                <!-- Social media views -->
+                <div class="output-view" id="view-whatsapp" style="display: none;"></div>
+                <div class="output-view" id="view-instagram" style="display: none;"></div>
+                <div class="output-view" id="view-twitter" style="display: none;"></div>
+                <div class="output-view" id="view-threads" style="display: none;"></div>
+                <div class="output-view" id="view-facebook" style="display: none;"></div>
+            </div>
             <button onclick="resetForm()" style="margin-top: 40px;">Buat Lagi</button>
+        </div>
+
+        <!-- Main Tab Content: Bijak -->
+        <div id="bijak-generator" class="main-tab-content" style="display: none;">
+            <div class="tab-buttons sub-tabs">
+                <button class="tab-btn active" onclick="openSubTab('bijak-auto-tab', 'bijak-generator', event)">Otomatis</button>
+                <button class="tab-btn" onclick="openSubTab('bijak-manual-tab', 'bijak-generator', event)">Manual</button>
+            </div>
+
+            <div id="bijak-auto-tab" class="tab-content active">
+                <button onclick="generateAutoBijak()">Buat Kata Bijak Otomatis</button>
+            </div>
+
+            <div id="bijak-manual-tab" class="tab-content">
+                <div class="input-section">
+                    <label for="custom-bijak">Tulis Kata-Kata Bijak Manual:</label>
+                    <textarea id="custom-bijak" rows="5" placeholder="Tulis kata-kata bijakmu di sini..."></textarea>
+                </div>
+                <button onclick="generateManualBijak()">Tampilkan Kata-Kata</button>
+            </div>
         </div>
     </div>
 
@@ -449,6 +532,158 @@
             ]
         };
 
+        const wiseWords = [
+            "The only way to do great work is to love what you do.",
+            "Innovation distinguishes between a leader and a follower.",
+            "Strive not to be a success, but rather to be of value.",
+            "The mind is everything. What you think you become.",
+            "The best time to plant a tree was 20 years ago. The second best time is now.",
+            "Your time is limited, don’t waste it living someone else’s life.",
+            "The only person you are destined to become is the person you decide to be.",
+            "Go confidently in the direction of your dreams. Live the life you’ve imagined.",
+            "The future belongs to those who believe in the beauty of their dreams.",
+            "The only impossible journey is the one you never begin.",
+            "Believe you can and you're halfway there.",
+            "It does not matter how slowly you go as long as you do not stop.",
+            "Everything you’ve ever wanted is on the other side of fear.",
+            "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+            "Hardships often prepare ordinary people for an extraordinary destiny.",
+            "The only limit to our realization of tomorrow will be our doubts of today.",
+            "What you get by achieving your goals is not as important as what you become by achieving your goals.",
+            "I can't change the direction of the wind, but I can adjust my sails to always reach my destination.",
+            "The secret of getting ahead is getting started.",
+            "I am not a product of my circumstances. I am a product of my decisions.",
+            "Be somebody who makes everybody feel like a somebody.",
+            "Be the reason someone smiles today.",
+            "A smile is a curve that sets everything straight.",
+            "Dreaming, after all, is a form of planning. – Gloria Steinem",
+            "Throw kindness around like confetti.",
+            "All people smile in the same language.",
+            "We tend to forget that happiness doesn’t come as a result of getting something we don’t have, but rather of recognizing and appreciating what we do have. – Frederick Keonig",
+            "No beauty shines brighter than that of a good heart.",
+            "Limitations live only in our minds. But if we use our imaginations, our possibilities become limitless. –Jamie Paolinetti",
+            "Smile, happy looks good on you.",
+            "Happiness is the art of never holding in your mind the memory of any unpleasant thing that has passed.",
+            "I may not amount to much, but at least I am unique.",
+            "I’m going to stand outside. So if anyone asks, I am outstanding.",
+            "When one door of happiness closes, another opens, but often we look so long at the closed door that we do not see the one that has been opened for us. – Helen Keller",
+            "Everyone smile in the same language.",
+            "Appreciate the people that make you smile.",
+            "Dream big and dare to fail. – Norman Vaughan",
+            "Find joy in the ordinary.",
+            "Thousands of candles can be lighted from a single candle, and the life of the candle will not be shortened. Happiness never decreases by being shared. – Buddha",
+            "Success is going from failure to failure without losing your enthusiasm. – Winston Churchill",
+            "He who laughs last didn’t get it.",
+            "Start everyday with a smile — at least it’s a good start.",
+            "Create your own sunshine.",
+            "Don’t ask what the world needs. Ask what makes you come alive and go do it. Because what the world needs is more people who have come alive. – Howard Thurman",
+            "If you have the power to make someone happy, do it. The world needs more of that.",
+            "Go confidently in the direction of your dreams. Live the life you have imagined. – Henry David Thoreau",
+            "When you can’t find the sunshine, be the sunshine.",
+            "It took me seventeen years to get three thousand hits in baseball. I did it in one afternoon on the golf course. – Hank Aaron",
+            "Our lives begin to end the day we become silent about things that matter. – Martin Luther King Jr.",
+            "There is only one way to happiness and that is to cease worrying about things which are beyond the power of our will. – Epictetus",
+            "Start each day with a grateful heart.",
+            "It’s a good day for a good day.",
+            "It was only a sunny smile, and little it cost in the giving, but like morning light it scattered the night and made the day worth living. – F. Scott Fitzgerald",
+            "Tough times never last, but tough people do. – Dr. Robert Schuller",
+            "You are amazing. Remember that.",
+            "Do what you can, where you are, with what you have. –Teddy Roosevelt",
+            "Take time to do what makes your soul happy.",
+            "Love more. Worry less.",
+            "Three grand essentials to happiness in this life are something to do, something to love, and something to hope for. – Joseph Addison",
+            "It’s your life. Be sure you’re playing to your strengths instead of simply to other people’s weaknesses. – Kelly Rudolph",
+            "Nothing can dim the light that shines from within. — Maya Angelou",
+            "You are capable of amazing things.",
+            "You were born an original. Don’t be a copy. — John Mason",
+            "Be yourself, everyone else is already taken.",
+            "We don’t see things the way they are. We see them the way WE are. – Talmud",
+            "Don’t count the days, make the days count.",
+            "If you hear a voice within you say “you cannot paint,” then by all means paint and that voice will be silenced. – Vincent Van Gogh",
+            "Smile, it doesn’t hurt.",
+            "Let your past make you better, not bitter",
+            "Do more things that make you smile.",
+            "May you see sunshine where others see shadows, and opportunities where others see obstacles.",
+            "Everyone wants to live on top of the mountain, but all the happiness and growth occurs while you’re climbing it. – Andy Rooney",
+            "The dreamers are the saviors of the world. – James Allen",
+            "A happy heart makes the face cheerful. — Proverbs 15:13",
+            "Smile big. Laugh often. Never take this life for granted.",
+            "When you come to a roadblock, take a detour. – Mary Kay Ash",
+            "Find joy in the ordinary.",
+            "Success is not the key to happiness. Happiness is the key to success. If you love what you are doing, you will be successful. – Herman Cain",
+            "Keep your face to the sunshine and you can never see the shadow. – Helen Keller",
+            "If you look at what you have in life, you’ll always have more. If you look at what you don’t have in life, you’ll never have enough. – Oprah Winfrey",
+            "After every storm the sun will smile; for every problem there is a solution, and the soul’s indefeasible duty is to be of good cheer. – William R. Alger",
+            "It’s better to keep your mouth shut and give the impression that you’re stupid than to open it and remove all doubt. – Rami Belson",
+            "No one ever injured their eyesight by looking on the bright side.",
+            "There are no traffic jams along the extra mile. – Roger Staubach",
+            "Choose kindness and laugh often.",
+            "In the buffet of life, friends are the dessert",
+            "There is only one success: to be able to spend your life in your own way. – Christopher Morley",
+            "There’s no angry way to say bubbles.",
+            "Someday is not a day of the week. – Denise Brennan-Nelson",
+            "One smile can start a friendship. One word can end a fight. One look can save a relationship. One person can change your life.",
+            "If there is no struggle, there is no progress. – Frederick Douglass",
+            "If you see someone without a smile, give them one of yours!",
+            "I love those who can smile in trouble, who can gather strength from distress, and grow brave by reflection. —Leonardo da Vinci",
+            "You’re never fully dressed without a smile. — Annie",
+            "Better to be the one who smiled than the one who didn’t smile back.",
+            "Smile. You’re designed to.",
+            "There are no shortcuts to any place worth going. – Beverly Sills",
+            "I’ve learned that people will forget what you said, people will forget what you did, but people will never forget how you made them feel. –Maya Angelou",
+            "Make them wonder why you’re still smiling",
+            "When I look out at the people and they look at me and they’re smiling, then I know that I’m loved. That is the time when I have no worries, no problems. – Etta James",
+            "Laughter if the fireworks of the soul.",
+            "Rumors are carried by haters, spread by fools, and accepted by idiots",
+            "Wrinkles should merely indicate where smiles have been. —Mark Twain",
+            "You may delay, but time will not, and lost time is never found again. – Benjamin Franklin",
+            "When you love and laugh abundantly, you live a beautiful life.",
+            "Life is better when you are laughing.",
+            "Every smile makes you a day younger.",
+            "Don’t wait. The time will never be just right. – Napoleon Hill",
+            "After a while, you just want to be the one who makes you laugh.",
+            "The difference between ordinary and extraordinary is that little extra. – Jimmy Johnson",
+            "Every time you are able to find humor in a difficult situation, you win.",
+            "The world always looks brighter from behind a smile.",
+            "If you smile when no one else is around, you really mean it. —Andy Rooney",
+            "Laughing is, and will always be, the best form of therapy.",
+            "A good laugh and a long sleep are the best cures for anything. — Irish Proverb",
+            "Always find a reason to laugh. It may not add years to your life but will surely add life to your years.",
+            "Once you have learned to love, You will have learned to live.",
+            "Taking care of yourself makes you stronger for everyone in your life … including you. – Kelly Rudolph",
+            "People often say that motivation doesn’t last. Well, neither does bathing. That’s why we recommend it daily. – Zig Ziglar",
+            "Find yourself and be that.",
+            "I will go anywhere as long as it is forward. – David Livingston",
+            "There are some people in life who make you laugh a little louder, smile a little bigger and live just a little bit better.",
+            "Sometimes your joy is the source of your smile, but sometimes your smile can be the source of your joy. —Thích Nhất Hạnh",
+            "Always remember you are braver than you believe, stronger than you seem, smarter than you think and twice as beautiful as you’ve ever imagined. – Dr. Seuss",
+            "Laughter is timeless, imagination has no age and dreams are forever. — Walt Disney",
+            "The best things in life are the people we love, the places we’ve been, and the memories we’ve made along the way.",
+            "Leave a little sparkle wherever you go.",
+            "The creation of a thousand forests is in one acorn. – Ralph Waldo Emerson",
+            "The most common way people give up their power is by thinking they don’t have any. – Alice Walker",
+            "We don’t meet people by accident. They are meant to cross our path for a reason.",
+            "A warm smile is the universal language of kindness. — William Arthur Ward",
+            "Sometimes the best thing you can do is not think, not wonder, not imagine, not obsess. Just breath and have the faith that everything will work out.",
+            "If you laugh a lot, when you get older, your wrinkles will be in the right place.",
+            "A smile confuses an approaching frown.",
+            "A successful person is a dreamer whom someone believed in.",
+            "I don’t want to earn my living; I want to live. – Oscar Wilde",
+            "In teaching others we teach ourselves.",
+            "I was smiling yesterday,I am smiling today and I will smile tomorrow.Simply because life is too short to cry for anything.” ― Santosh Kalwar",
+            "Life shrinks or expands in proportion to one’s courage. – Anais Nin",
+            "Never regret something that once made you smile.",
+            "No three words have greater power than I Love You.",
+            "Don’t judge each day by the harvest you reap but by the seeds you plant” – Robert Louis Stevenson",
+            "If you’re reading this … Congratulations, you’re alive. If that’s not something to smile about, then I don’t know what is.” ― Chad Sugg",
+            "Life must be lived forwards, but can only be understood backwards. – Kierkegaard",
+            "It does not matter how slowly you go as long as you do not stop.",
+            "Smiling is definitely one of the best beauty remedies. If you have a good sense of humor and a good approach to life, that’s beautiful. —Rashida Jones",
+            "A friend walks in when everyone else walks out",
+            "Do what you feel in your heart to be right. You’ll be criticized anyway. – Eleanor Roosevelt",
+            "A wise man makes his own decisions, an ignorant man follows the public opinion."
+        ];
+
         // --- FUNGSI TAB ---
         function openMainTab(tabId, event) {
             document.getElementById('initial-message').style.display = 'none';
@@ -539,13 +774,74 @@
             createConfetti();
         }
         
+        // --- GENERATOR BIJAK ---
+        function generateAutoBijak() {
+            const randomBijakWord = wiseWords[Math.floor(Math.random() * wiseWords.length)];
+            showResult('Kata Bijak', randomBijakWord, 'bijak-generator');
+            createConfetti();
+        }
+
+        function generateManualBijak() {
+            const bijakText = document.getElementById('custom-bijak').value.trim();
+            if (!bijakText) {
+                alert('Tulis kata-kata bijak terlebih dahulu!');
+                return;
+            }
+            showResult('Kata Bijak', bijakText, 'bijak-generator');
+            createConfetti();
+        }
+
         // --- FUNGSI UTAMA ---
         function showResult(name, text, parentId) {
-            document.getElementById('target-name').textContent = name;
-            document.getElementById('result-text').textContent = text;
-            
+            // Store the raw text
+            document.getElementById('result-text').dataset.rawText = text;
+            document.getElementById('target-name').dataset.rawName = name;
+
+
             document.getElementById('result-container').style.display = 'block';
             document.getElementById(parentId).style.display = 'none';
+            updateStyle(); // Apply the currently selected style
+        }
+
+        function updateStyle() {
+            const style = document.getElementById('social-media-style').value;
+            const name = document.getElementById('target-name').dataset.rawName;
+            const text = document.getElementById('result-text').dataset.rawText;
+            const outputDisplay = document.getElementById('output-display');
+
+            // Hide all views
+            document.querySelectorAll('.output-view').forEach(view => {
+                view.style.display = 'none';
+            });
+
+            // Show the selected view and populate it
+            const viewId = `view-${style}`;
+            const view = document.getElementById(viewId);
+            if (view) {
+                view.style.display = 'block';
+                // a simple switch to populate the views
+                switch (style) {
+                    case 'default':
+                        document.getElementById('target-name').textContent = name;
+                        document.getElementById('result-text').textContent = text;
+                        break;
+                    case 'whatsapp':
+                        view.innerHTML = `<div class="whatsapp-chat"><span>${text}</span></div>`;
+                        break;
+                    case 'instagram':
+                        view.innerHTML = `<div class="instagram-post"><div class="header"><b>${name}</b></div><div class="content">${text}</div></div>`;
+                        break;
+                    case 'twitter':
+                        view.innerHTML = `<div class="twitter-post"><div class="header"><b>${name}</b> @${name.replace(/\s+/g, '').toLowerCase()}</div><div class="content">${text}</div></div>`;
+                        break;
+                    case 'threads':
+                        view.innerHTML = `<div class="threads-post"><div class="header"><b>${name}</b></div><div class="content">${text}</div></div>`;
+                        break;
+                    case 'facebook':
+                        view.innerHTML = `<div class="facebook-post"><div class="header"><b>${name}</b></div><div class="content">${text}</div></div>`;
+                        break;
+                }
+            }
         }
         
         function resetForm() {
@@ -562,7 +858,7 @@
             mainTabButtons.forEach(btn => btn.classList.remove('active'));
 
             // Reset input values for all generators
-            ['auto-name-sindiran', 'manual-name-sindiran', 'custom-sindiran', 'auto-name-baper', 'manual-name-baper', 'custom-baper'].forEach(id => {
+            ['auto-name-sindiran', 'manual-name-sindiran', 'custom-sindiran', 'auto-name-baper', 'manual-name-baper', 'custom-baper', 'custom-bijak'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.value = '';
             });
@@ -570,6 +866,7 @@
             // Set default active sub-tabs
             openSubTab('sindiran-auto-tab', 'sindiran-generator', { currentTarget: document.querySelector('#sindiran-generator .sub-tabs .tab-btn') });
             openSubTab('baper-auto-tab', 'baper-generator', { currentTarget: document.querySelector('#baper-generator .sub-tabs .tab-btn') });
+            openSubTab('bijak-auto-tab', 'bijak-generator', { currentTarget: document.querySelector('#bijak-generator .sub-tabs .tab-btn') });
         }
         
         // --- EFEK VISUAL ---

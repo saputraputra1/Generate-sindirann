@@ -329,6 +329,26 @@
             </div>
         </div>
         
+        <!-- Main Tab Content: Bijak -->
+        <div id="bijak-generator" class="main-tab-content" style="display: none;">
+            <div class="tab-buttons sub-tabs">
+                <button class="tab-btn active" onclick="openSubTab('bijak-auto-tab', 'bijak-generator', event)">Otomatis</button>
+                <button class="tab-btn" onclick="openSubTab('bijak-manual-tab', 'bijak-generator', event)">Manual</button>
+            </div>
+
+            <div id="bijak-auto-tab" class="tab-content active">
+                <button onclick="generateAutoBijak()">Buat Kata Bijak Otomatis</button>
+            </div>
+
+            <div id="bijak-manual-tab" class="tab-content">
+                <div class="input-section">
+                    <label for="custom-bijak">Tulis Kata-Kata Bijak Manual:</label>
+                    <textarea id="custom-bijak" rows="5" placeholder="Tulis kata-kata bijakmu di sini..."></textarea>
+                </div>
+                <button onclick="generateManualBijak()">Tampilkan Kata-Kata</button>
+            </div>
+        </div>
+
         <div id="result-container">
             <div class="style-selector">
                 <label for="social-media-style">Pilih Gaya Tampilan:</label>
@@ -355,26 +375,6 @@
                 <div class="output-view" id="view-facebook" style="display: none;"></div>
             </div>
             <button onclick="resetForm()" style="margin-top: 40px;">Buat Lagi</button>
-        </div>
-
-        <!-- Main Tab Content: Bijak -->
-        <div id="bijak-generator" class="main-tab-content" style="display: none;">
-            <div class="tab-buttons sub-tabs">
-                <button class="tab-btn active" onclick="openSubTab('bijak-auto-tab', 'bijak-generator', event)">Otomatis</button>
-                <button class="tab-btn" onclick="openSubTab('bijak-manual-tab', 'bijak-generator', event)">Manual</button>
-            </div>
-
-            <div id="bijak-auto-tab" class="tab-content active">
-                <button onclick="generateAutoBijak()">Buat Kata Bijak Otomatis</button>
-            </div>
-
-            <div id="bijak-manual-tab" class="tab-content">
-                <div class="input-section">
-                    <label for="custom-bijak">Tulis Kata-Kata Bijak Manual:</label>
-                    <textarea id="custom-bijak" rows="5" placeholder="Tulis kata-kata bijakmu di sini..."></textarea>
-                </div>
-                <button onclick="generateManualBijak()">Tampilkan Kata-Kata</button>
-            </div>
         </div>
     </div>
 
